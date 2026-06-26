@@ -1,58 +1,20 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <base target="_top">
-    <style>
-      body { 
-        font-family: Arial, sans-serif; 
-        padding: 40px; 
-        text-align: center; 
-      }
-      button { 
-        padding: 12px 24px; 
-        font-size: 16px; 
-        cursor: pointer; 
-        background-color: #0056b3; 
-        color: white; 
-        border: none; 
-        border-radius: 4px;
-      }
-      button:disabled {
-        background-color: #cccccc;
-      }
-      #status { 
-        margin-top: 15px; 
-        color: green; 
-        font-weight: bold; 
-      }
-    </style>
-  </head>
-  <body>
-    <h2>Secure Student Portal</h2>
-    <p>Click the button below to log your submission.</p>
-    
-    <button id="submitBtn" onclick="sendData()">Submit Data</button>
-    <p id="status"></p>
+<head>
+  <title>Classroom Hub</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; text-align: center; }
+    .portal-btn { padding: 15px 30px; font-size: 18px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; }
+  </style>
+</head>
+<body>
 
-    <script>
-      function sendData() {
-        document.getElementById('status').innerText = 'Submitting...';
-        document.getElementById('status').style.color = 'black';
-        document.getElementById('submitBtn').disabled = true;
-        
-        // This securely calls the backend function in Code.gs
-        google.script.run
-          .withSuccessHandler(function(response) {
-            document.getElementById('status').innerText = response;
-            document.getElementById('status').style.color = 'green';
-          })
-          .withFailureHandler(function(error) {
-            document.getElementById('status').innerText = 'Error submitting data.';
-            document.getElementById('status').style.color = 'red';
-            document.getElementById('submitBtn').disabled = false;
-          })
-          .writeData();
-      }
-    </script>
-  </body>
+  <h2>Welcome to the Class Hub</h2>
+  <p>To submit your data, please click the secure link below. You will be asked to sign in with your @jhncc.org email.</p>
+  
+  <a href="https://script.google.com/a/macros/jhncc.org/s/YOUR_LONG_ID/exec" target="_blank" class="portal-btn">
+    Open Secure Submission Portal
+  </a>
+
+</body>
 </html>
