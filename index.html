@@ -1,52 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>External Student Portal</title>
-  <style>
-    body { font-family: Arial, sans-serif; padding: 20px; }
-    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
-    #status { margin-top: 15px; color: green; font-weight: bold; }
-  </style>
-</head>
-<body>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { 
+        font-family: Arial, sans-serif; 
+        padding: 40px; 
+        text-align: center; 
+      }
+      button { 
+        padding: 12px 24px; 
+        font-size: 16px; 
+        cursor: pointer; 
+        background-color: #0056b3; 
+        color: white; 
+        border: none; 
+        border-radius: 4px;
+      }
+      button:disabled {
+        background-color: #cccccc;
+      }
+      #status { 
+        margin-top: 15px; 
+        color: green; 
+        font-weight: bold; 
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Secure Student Portal</h2>
+    <p>Click the button below to log your submission.</p>
+    
+    <button id="submitBtn" onclick="sendData()">Submit Data</button>
+    <p id="status"></p>
 
-  <h2>Student Submission</h2>
-  <p>Click the button to log your data from an external site.</p>
-  
-  <button id="submitBtn" onclick="sendData()">Submit Data</button>
-  <p id="status"></p>
-
-  <script>
-    function sendData() {
-      document.getElementById('status').innerText = 'Submitting...';
-      document.getElementById('submitBtn').disabled = true;
-      
-      // PASTE YOUR WEB APP URL HERE:
-      const webAppUrl = 'https://script.google.com/a/macros/jhncc.org/s/AKfycbwFxzYIS4icu5_mGPwHVw4xq_Z0LhjLw9BEDgbPH7-1keHOeheth0lpKgeCiT3oFt8K/exec';
-      
-      // Send the request to Google Apps Script
-      fetch(webAppUrl, {
-        method: 'POST',
-        mode: 'no-cors', // Crucial for external requests to Google Scripts
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        }
-      })
-      .then(() => {
-        // Because of 'no-cors', we can't read the exact text response from Google,
-        // but if the fetch resolves, the request was sent successfully.
-        document.getElementById('status').innerText = 'Success! Your data has been recorded.';
-        document.getElementById('submitBtn').disabled = false;
-      })
-      .catch((error) => {
-        document.getElementById('status').innerText = 'Error submitting data.';
-        document.getElementById('status').style.color = 'red';
-        console.error('Error:', error);
-        document.getElementById('submitBtn').disabled = false;
-      });
-    }
-  </script>
-
-</body>
+    <script>
+      function sendData() {
+        document.getElementById('status').innerText = 'Submitting...';
+        document.getElementById('status').style.color = 'black';
+        document.getElementById('submitBtn').disabled = true;
+        
+        // This securely calls the backend function in Code.gs
+        google.script.run
+          .withSuccessHandler(function(response) {
+            document.getElementById('status').innerText = response;
+            document.getElementById('status').style.color = 'green';
+          })
+          .withFailureHandler(function(error) {
+            document.getElementById('status').innerText = 'Error submitting data.';
+            document.getElementById('status').style.color = 'red';
+            document.getElementById('submitBtn').disabled = false;
+          })
+          .writeData();
+      }
+    </script>
+  </body>
 </html>
