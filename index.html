@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>External Student Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    #status { margin-top: 15px; color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>Student Submission</h2>
+  <p>Click the button to log your data from an external site.</p>
+  
+  <button id="submitBtn" onclick="sendData()">Submit Data</button>
+  <p id="status"></p>
+
+  <script>
+    function sendData() {
+      document.getElementById('status').innerText = 'Submitting...';
+      document.getElementById('submitBtn').disabled = true;
+      
+      // PASTE YOUR WEB APP URL HERE:
+      const webAppUrl = 'YOUR_WEB_APP_URL_HERE';
+      
+      // Send the request to Google Apps Script
+      fetch(webAppUrl, {
+        method: 'POST',
+        mode: 'no-cors', // Crucial for external requests to Google Scripts
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        }
+      })
+      .then(() => {
+        // Because of 'no-cors', we can't read the exact text response from Google,
+        // but if the fetch resolves, the request was sent successfully.
+        document.getElementById('status').innerText = 'Success! Your data has been recorded.';
+        document.getElementById('submitBtn').disabled = false;
+      })
+      .catch((error) => {
+        document.getElementById('status').innerText = 'Error submitting data.';
+        document.getElementById('status').style.color = 'red';
+        console.error('Error:', error);
+        document.getElementById('submitBtn').disabled = false;
+      });
+    }
+  </script>
+
+</body>
+</html>
